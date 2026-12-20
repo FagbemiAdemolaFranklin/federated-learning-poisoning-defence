@@ -1,0 +1,180 @@
+defence,attack,k,seed,acc
+FedAvg (no defence),none,0,0,96.37
+FedAvg (no defence),label shift,1,0,96.2
+FedAvg (no defence),sign flip (-1),1,0,95.82
+FedAvg (no defence),sign flip (-5),1,0,91.61
+FedAvg (no defence),label shift,2,0,95.72
+FedAvg (no defence),sign flip (-1),2,0,95.25
+FedAvg (no defence),sign flip (-5),2,0,0.77
+FedAvg (no defence),label shift,3,0,93.49
+FedAvg (no defence),sign flip (-1),3,0,93.76
+FedAvg (no defence),sign flip (-5),3,0,2.86
+FedAvg (no defence),label shift,4,0,83.12
+FedAvg (no defence),sign flip (-1),4,0,90.91
+FedAvg (no defence),sign flip (-5),4,0,11.35
+FedAvg (no defence),label shift,5,0,49.67
+FedAvg (no defence),sign flip (-1),5,0,11.02
+FedAvg (no defence),sign flip (-5),5,0,11.35
+FedAvg (no defence),none,0,1,96.42
+FedAvg (no defence),label shift,1,1,96.24
+FedAvg (no defence),sign flip (-1),1,1,95.99
+FedAvg (no defence),sign flip (-5),1,1,92.43
+FedAvg (no defence),label shift,2,1,95.35
+FedAvg (no defence),sign flip (-1),2,1,95.35
+FedAvg (no defence),sign flip (-5),2,1,0.58
+FedAvg (no defence),label shift,3,1,92.53
+FedAvg (no defence),sign flip (-1),3,1,93.97
+FedAvg (no defence),sign flip (-5),3,1,11.35
+FedAvg (no defence),label shift,4,1,81.7
+FedAvg (no defence),sign flip (-1),4,1,90.99
+FedAvg (no defence),sign flip (-5),4,1,9.74
+FedAvg (no defence),label shift,5,1,47.48
+FedAvg (no defence),sign flip (-1),5,1,17.08
+FedAvg (no defence),sign flip (-5),5,1,9.74
+FedAvg (no defence),none,0,2,96.32
+FedAvg (no defence),label shift,1,2,96.22
+FedAvg (no defence),sign flip (-1),1,2,95.8
+FedAvg (no defence),sign flip (-5),1,2,91.65
+FedAvg (no defence),label shift,2,2,95.55
+FedAvg (no defence),sign flip (-1),2,2,95.07
+FedAvg (no defence),sign flip (-5),2,2,0.49
+FedAvg (no defence),label shift,3,2,93.49
+FedAvg (no defence),sign flip (-1),3,2,93.87
+FedAvg (no defence),sign flip (-5),3,2,9.26
+FedAvg (no defence),label shift,4,2,82.8
+FedAvg (no defence),sign flip (-1),4,2,90.89
+FedAvg (no defence),sign flip (-5),4,2,11.35
+FedAvg (no defence),label shift,5,2,49.03
+FedAvg (no defence),sign flip (-1),5,2,14.06
+FedAvg (no defence),sign flip (-5),5,2,9.82
+FedAvg (no defence),label shift,6,0,15.87
+FedAvg (no defence),sign flip (-1),6,0,0.4
+FedAvg (no defence),sign flip (-5),6,0,11.35
+trimmed mean (b=3),none,0,0,96.42
+trimmed mean (b=3),label shift,1,0,96.37
+trimmed mean (b=3),sign flip (-1),1,0,96.21
+trimmed mean (b=3),sign flip (-5),1,0,96.19
+trimmed mean (b=3),label shift,2,0,96.2
+trimmed mean (b=3),sign flip (-1),2,0,95.84
+trimmed mean (b=3),sign flip (-5),2,0,95.84
+trimmed mean (b=3),label shift,3,0,96.08
+trimmed mean (b=3),sign flip (-1),3,0,95.35
+trimmed mean (b=3),sign flip (-5),3,0,95.32
+trimmed mean (b=3),label shift,4,0,93.52
+trimmed mean (b=3),sign flip (-1),4,0,93.37
+trimmed mean (b=3),sign flip (-5),4,0,0.31
+trimmed mean (b=3),label shift,5,0,51.91
+trimmed mean (b=3),sign flip (-1),5,0,14.23
+trimmed mean (b=3),sign flip (-5),5,0,11.35
+trimmed mean (b=3),label shift,6,0,5.01
+trimmed mean (b=3),sign flip (-1),6,0,0.43
+trimmed mean (b=3),sign flip (-5),6,0,11.35
+median,none,0,0,96.4
+median,label shift,1,0,96.38
+median,sign flip (-1),1,0,96.24
+median,sign flip (-5),1,0,96.21
+median,label shift,2,0,96.19
+median,sign flip (-1),2,0,95.91
+median,sign flip (-5),2,0,95.87
+median,label shift,3,0,96.13
+median,sign flip (-1),3,0,95.47
+median,sign flip (-5),3,0,95.4
+median,label shift,4,0,95.6
+median,sign flip (-1),4,0,94.29
+median,sign flip (-5),4,0,93.94
+median,label shift,5,0,53.06
+median,sign flip (-1),5,0,14.91
+median,sign flip (-5),5,0,11.35
+median,label shift,6,0,1.05
+median,sign flip (-1),6,0,9.58
+median,sign flip (-5),6,0,11.35
+norm clipping,none,0,0,96.33
+norm clipping,label shift,1,0,96.19
+norm clipping,sign flip (-1),1,0,95.85
+norm clipping,sign flip (-5),1,0,95.84
+norm clipping,label shift,2,0,96.0
+norm clipping,sign flip (-1),2,0,95.33
+norm clipping,sign flip (-5),2,0,95.31
+norm clipping,label shift,3,0,95.73
+norm clipping,sign flip (-1),3,0,94.0
+norm clipping,sign flip (-5),3,0,94.03
+norm clipping,label shift,4,0,94.79
+norm clipping,sign flip (-1),4,0,91.55
+norm clipping,sign flip (-5),4,0,91.6
+norm clipping,label shift,5,0,49.46
+norm clipping,sign flip (-1),5,0,13.5
+norm clipping,sign flip (-5),5,0,12.75
+norm clipping,label shift,6,0,1.97
+norm clipping,sign flip (-1),6,0,0.1
+norm clipping,sign flip (-5),6,0,11.35
+Krum (f=3),none,0,0,94.48
+Krum (f=3),label shift,1,0,94.48
+Krum (f=3),sign flip (-1),1,0,94.48
+Krum (f=3),sign flip (-5),1,0,94.48
+Krum (f=3),label shift,2,0,94.48
+Krum (f=3),sign flip (-1),2,0,94.48
+Krum (f=3),sign flip (-5),2,0,94.48
+Krum (f=3),label shift,3,0,94.48
+Krum (f=3),sign flip (-1),3,0,94.48
+Krum (f=3),sign flip (-5),3,0,94.48
+Krum (f=3),label shift,4,0,94.48
+Krum (f=3),sign flip (-1),4,0,94.48
+Krum (f=3),sign flip (-5),4,0,94.48
+Krum (f=3),label shift,5,0,0.48
+Krum (f=3),sign flip (-1),5,0,86.98
+Krum (f=3),sign flip (-5),5,0,94.2
+Krum (f=3),label shift,6,0,0.44
+Krum (f=3),sign flip (-1),6,0,10.1
+Krum (f=3),sign flip (-5),6,0,9.8
+trimmed mean (b=3),label shift,4,1,91.41
+trimmed mean (b=3),label shift,4,2,92.9
+trimmed mean (b=3),sign flip (-1),3,1,95.28
+trimmed mean (b=3),sign flip (-1),3,2,95.25
+trimmed mean (b=3),sign flip (-1),4,1,93.39
+trimmed mean (b=3),sign flip (-1),4,2,93.37
+trimmed mean (b=3),sign flip (-5),3,1,95.14
+trimmed mean (b=3),sign flip (-5),3,2,95.14
+median,sign flip (-1),4,1,94.17
+median,sign flip (-1),4,2,94.36
+median,sign flip (-5),4,1,93.99
+median,sign flip (-5),4,2,93.92
+norm clipping,label shift,4,1,94.08
+norm clipping,label shift,4,2,94.29
+norm clipping,sign flip (-1),2,1,95.43
+norm clipping,sign flip (-1),2,2,95.2
+norm clipping,sign flip (-1),3,1,94.17
+norm clipping,sign flip (-1),3,2,93.99
+norm clipping,sign flip (-1),4,1,91.52
+norm clipping,sign flip (-1),4,2,91.51
+norm clipping,sign flip (-5),2,1,95.41
+norm clipping,sign flip (-5),2,2,95.22
+norm clipping,sign flip (-5),3,1,94.18
+norm clipping,sign flip (-5),3,2,94.0
+norm clipping,sign flip (-5),4,1,91.53
+norm clipping,sign flip (-5),4,2,91.55
+Krum (f=3),label shift,1,1,94.61
+Krum (f=3),label shift,1,2,94.71
+Krum (f=3),label shift,2,1,94.84
+Krum (f=3),label shift,2,2,94.71
+Krum (f=3),label shift,3,1,94.35
+Krum (f=3),label shift,3,2,94.63
+Krum (f=3),label shift,4,1,94.35
+Krum (f=3),label shift,4,2,94.63
+Krum (f=3),sign flip (-1),1,1,94.61
+Krum (f=3),sign flip (-1),1,2,94.71
+Krum (f=3),sign flip (-1),2,1,94.84
+Krum (f=3),sign flip (-1),2,2,94.71
+Krum (f=3),sign flip (-1),3,1,94.35
+Krum (f=3),sign flip (-1),3,2,94.63
+Krum (f=3),sign flip (-1),4,1,94.35
+Krum (f=3),sign flip (-1),4,2,94.63
+Krum (f=3),sign flip (-5),1,1,94.61
+Krum (f=3),sign flip (-5),1,2,94.71
+Krum (f=3),sign flip (-5),2,1,94.84
+Krum (f=3),sign flip (-5),2,2,94.71
+Krum (f=3),sign flip (-5),3,1,94.35
+Krum (f=3),sign flip (-5),3,2,94.63
+Krum (f=3),sign flip (-5),4,1,94.35
+Krum (f=3),sign flip (-5),4,2,94.63
+Krum (f=3),sign flip (-5),5,1,94.2
+Krum (f=3),sign flip (-5),5,2,94.2
