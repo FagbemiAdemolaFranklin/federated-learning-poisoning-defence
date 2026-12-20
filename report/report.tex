@@ -1,0 +1,382 @@
+% Report: attacking and defending federated learning
+% Uses IEEEtran when it is installed (e.g. on Overleaf); otherwise falls back to a
+% two-column article layout with IEEE conference page geometry.
+\IfFileExists{IEEEtran.cls}%
+  {\documentclass[conference]{IEEEtran}\gdef\hasieee{1}}%
+  {\documentclass[10pt,twocolumn,letterpaper]{article}\gdef\hasieee{0}}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{array}
+\usepackage{xcolor}
+
+\makeatletter
+\ifnum\hasieee=0
+  \usepackage{mathptmx}
+  \usepackage[letterpaper,top=0.75in,bottom=1in,left=0.625in,right=0.625in,columnsep=0.25in]{geometry}
+  \usepackage{titlesec}
+  \usepackage{caption}
+  \renewcommand\thesection{\Roman{section}}
+  \renewcommand\thesubsection{\Alph{subsection}}
+  \titleformat{\section}{\centering\normalfont\footnotesize\scshape}{\thesection.}{0.6em}{}
+  \titleformat{\subsection}{\normalfont\itshape}{\thesubsection.}{0.6em}{}
+  \titlespacing*{\section}{0pt}{1.6ex plus .3ex}{1ex}
+  \titlespacing*{\subsection}{0pt}{1.2ex plus .3ex}{0.6ex}
+  \setlength{\parindent}{1.0em}
+  \setlength{\parskip}{0pt}
+  \renewcommand{\figurename}{Fig.}
+  \renewcommand{\thetable}{\Roman{table}}
+  \captionsetup[figure]{font=footnotesize,labelsep=period,justification=justified,singlelinecheck=false}
+  \captionsetup[table]{font={footnotesize,sc},labelsep=newline,justification=centering,skip=3pt}
+  \newcommand{\IEEEauthorblockN}[1]{#1}
+  \newcommand{\IEEEauthorblockA}[1]{\\[0.4ex]{\small\itshape #1}}
+  \renewenvironment{abstract}{\par\noindent\footnotesize\bfseries\itshape Abstract---\upshape}{\par\vspace{0.8ex}}
+  \newenvironment{IEEEkeywords}{\par\noindent\footnotesize\bfseries\itshape Index Terms---\upshape}{\par\vspace{1ex}}
+  \renewcommand{\maketitle}{\par\begingroup
+    \twocolumn[\begin{center}
+      {\LARGE\bfseries\@title\par}\vspace{1.4ex}
+      {\large\@author\par}\vspace{2.2ex}
+    \end{center}]\endgroup}
+\fi
+\makeatother
+
+\usepackage[pdfusetitle,bookmarksnumbered,hypertexnames=false]{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black,
+  pdftitle={Attacking and Defending Federated Learning: Poisoning Clients and Robust Aggregation on MNIST},
+  pdfauthor={Ademola Franklin Fagbemi}}
+
+% ---- details for the cover page (edit here) ----
+\newcommand{\studentname}{Ademola Franklin Fagbemi}
+\newcommand{\studentnumber}{XXXXXXXXXX}
+\newcommand{\reportdate}{16 December 2026}
+
+\newcommand{\sfm}{sign flip ($-1$)}
+\newcommand{\sff}{sign flip ($-5$)}
+\newcommand{\tocline}[2]{\noindent\hyperref[#1]{#2}\dotfill\pageref{#1}\par}
+\newcommand{\tocsub}[2]{\noindent\hspace*{1.5em}\hyperref[#1]{#2}\dotfill\pageref{#1}\par}
+
+\begin{document}
+\pagestyle{plain}
+
+% =====================================================================
+% Cover page
+% =====================================================================
+\onecolumn
+\pagenumbering{roman}
+\thispagestyle{empty}
+\begin{titlepage}
+    \centering
+    \vspace*{1cm}
+    {\large \textbf{UNIVERSITY OF COIMBRA}}\\[0.3cm]
+    {\large Faculty of Sciences and Technology}\\[0.3cm]
+    {\normalsize Master's Degree in Electrical and Computer Engineering}\\[0.2cm]
+
+    \vspace{2.5cm}
+    \rule{\linewidth}{0.5pt}\\[0.4cm]
+    {\huge \textbf{Attacking and Defending Federated Learning}}\\[0.3cm]
+    {\Large Poisoning Clients and Robust Aggregation on MNIST}\\[0.4cm]
+    \rule{\linewidth}{0.5pt}
+
+    \vspace{2cm}
+    {\large Project Report}\\[0.2cm]
+
+    \vspace{2.5cm}
+    \begin{tabular}{ll}
+        \textbf{Author:} & \studentname, \studentnumber
+    \end{tabular}
+
+    \vspace{2cm}
+    \textbf{Course:} Security in Computer Networks
+
+    \vfill
+    {\normalsize \reportdate}
+\end{titlepage}
+
+% =====================================================================
+% Contents page (clickable)
+% =====================================================================
+\thispagestyle{empty}
+\section*{Contents}
+\tocline{sec:intro}{I.\quad Introduction}
+\tocline{sec:system}{II.\quad System and Threat Model}
+\tocsub{sec:setup}{A.\quad Federated setup}
+\tocsub{sec:threat}{B.\quad Threat model}
+\tocsub{sec:attacks}{C.\quad Attacks}
+\tocsub{sec:defences}{D.\quad Defences}
+\tocsub{sec:protocol}{E.\quad Evaluation protocol}
+\tocline{sec:results}{III.\quad Results}
+\tocsub{sec:baseline}{A.\quad Honest baseline}
+\tocsub{sec:plain}{B.\quad Plain averaging under attack}
+\tocsub{sec:robust}{C.\quad Robust aggregation}
+\tocsub{sec:cost}{D.\quad Cost of the defences}
+\tocsub{sec:skew}{E.\quad Skewed data}
+\tocsub{sec:var}{F.\quad Variability between seeds}
+\tocline{sec:compare}{IV.\quad Comparison with Published Experiments}
+\tocsub{sec:yin}{A.\quad Yin et al.}
+\tocsub{sec:blanchard}{B.\quad Blanchard et al.}
+\tocline{sec:real}{V.\quad Are the Attacks and Defences Realistic?}
+\tocline{sec:concl}{VI.\quad Limitations and Conclusion}
+\tocline{sec:refs}{References}
+
+\bigskip
+\subsection*{List of figures}
+\tocline{fig:conv}{Fig.~1.\quad Convergence of honest federated averaging}
+\tocline{fig:def}{Fig.~2.\quad Accuracy of every rule against every attack}
+
+\bigskip
+\subsection*{List of tables}
+\tocline{tab:rules}{Table I.\quad The four defences and their guarantees}
+\tocline{tab:tol}{Table II.\quad Tolerated attackers and cost of each defence}
+\tocline{tab:skew}{Table III.\quad Accuracy on skewed data}
+\tocline{tab:yin}{Table IV.\quad Comparison with Yin et al.}
+\tocline{tab:real}{Table V.\quad Assessment of realism}
+\clearpage
+
+% =====================================================================
+% Main content (counted pages)
+% =====================================================================
+\twocolumn
+\pagenumbering{arabic}
+
+\title{Attacking and Defending Federated Learning:\\ Poisoning Clients and Robust Aggregation on MNIST}
+\author{\IEEEauthorblockN{\studentname}
+\IEEEauthorblockA{Faculty of Sciences and Technology, University of Coimbra}}
+\date{}
+\maketitle
+
+\begin{abstract}
+Federated learning keeps raw data on the clients, but the aggregation server must still trust the updates it receives. This paper implements federated averaging from scratch in PyTorch (ten simulated clients, a small MLP, MNIST) and evaluates two untargeted poisoning attacks, label shift and sign flip, against the plain average and four robust aggregation rules: trimmed mean, coordinate-wise median, norm clipping and Krum. Honest federated averaging reaches 97.82\% test accuracy, against 98.05\% for centralised training. Under plain averaging, two sign-flip attackers with scale 5 reduce accuracy to 0.6\%, and four label-shift attackers cost 13.8 points. With a robust rule, accuracy stays within 2 points of the honest reference for up to 3 or 4 attackers, depending on the attack, and every rule fails once half of the clients are malicious. Trimmed mean and median broke at the limits predicted by theory, norm clipping neutralised the strongest attack only by reducing it to the weaker one, and Krum cost 1.9 points without attackers. On skewed data the robust rules gave no consistent advantage. The results are compared with Yin et al.\ and Blanchard et al., and the realism of the threat model is assessed.
+\end{abstract}
+
+\begin{IEEEkeywords}
+federated learning, data poisoning, Byzantine robustness, robust aggregation, Krum
+\end{IEEEkeywords}
+
+% ---------------------------------------------------------------------
+\section{Introduction}\label{sec:intro}
+Federated learning (FL) trains a shared model across many clients without moving their data to a central server \cite{mcmahan}. It is attractive where data is sensitive, for example in mobile keyboards \cite{hard}, healthcare and industrial IoT. The price is a structural weakness: the server never sees the data, so it cannot verify that an update was computed honestly. A server that simply averages the updates it receives gives every client an equal vote, honest or not.
+
+This work builds such a system and studies it in three stages: (1) a federated averaging loop with honest clients, written by hand in PyTorch; (2) malicious clients that send manipulated updates, with the resulting degradation measured; and (3) aggregation rules that tolerate a bounded number of such clients, with the number they tolerate measured. The contributions are:
+(i) a working honest baseline and two poisoning attacks of different kinds;
+(ii) four robust aggregation rules evaluated against both attacks for 0 to 6 malicious clients out of 10, with an explicit definition of ``tolerated'' and a summary table;
+(iii) an additional experiment on skewed data; and
+(iv) a comparison with published experiments \cite{yin,blanchard} and an assessment of how realistic the attacks and defences are.
+
+% ---------------------------------------------------------------------
+\section{System and Threat Model}\label{sec:system}
+
+\subsection{Federated setup}\label{sec:setup}
+All experiments use MNIST \cite{lecun}: 60,000 training and 10,000 test images, flattened to 784 inputs. The training set is split uniformly at random into ten shards of 6,000 images, one per simulated client. The model is an MLP with one hidden layer (784--128--10, ReLU, 101,770 parameters) and no batch normalisation, so the whole model is a single parameter vector.
+
+In each round the server sends the global weights to every client. Each client trains locally with SGD (learning rate 0.05, batch size 32) and returns its \emph{update}, the difference between its local and the global weights. The server combines the updates with an aggregation rule and adds the result to the global model. Plain federated averaging (FedAvg) weights each update by $n_i/n$, which for equal shards is the ordinary mean. No FL framework is used.
+
+The honest baseline runs 20 rounds with 2 local epochs. The attack and defence sweeps use a lighter setting of 10 rounds and 1 local epoch to keep the many runs feasible, and every comparison in Section~\ref{sec:results} uses that setting. All runs are seeded. Runs with the same seed share the data split, the initial model and the batch order, so two runs differ only in what the attackers or the server do.
+
+\subsection{Threat model}\label{sec:threat}
+Of the ten clients, $k$ are malicious. An attacker controls its own training data and the update it sends, and nothing else: it cannot read other clients' updates or touch the server. It knows the current global model and the protocol. Its goal is untargeted, namely to lower the accuracy of the shared model for everyone. The server sees only the updates and does not know which clients are malicious, and the attackers do not know which aggregation rule the server uses.
+
+\subsection{Attacks}\label{sec:attacks}
+\textbf{Label shift} is a data poisoning attack. The client follows the protocol but trains on the labels $y \mapsto (y+1) \bmod 10$. Its update has normal length and resembles an honest one.
+
+\textbf{Sign flip} is a model poisoning attack. The client trains honestly and sends $s\,\Delta_i$ with $s=-1$ (the opposite direction) or $s=-5$ (opposite and five times longer).
+
+If the honest updates are all close to a vector $u$, the plain average with $k$ sign-flip attackers is $m\,u$, where
+\begin{equation}
+m = \frac{(n-k) + k\,s}{n}.
+\label{eq:mult}
+\end{equation}
+A multiplier $m=1$ is normal training, $m=0$ freezes it and $m<0$ pushes the model backwards. For $s=-1$ it reaches 0 at $k=5$, and for $s=-5$ it is already negative at $k=2$.
+
+\subsection{Defences}\label{sec:defences}
+Each rule is a drop-in replacement for the mean, so the training loop is unchanged. Table~\ref{tab:rules} lists the rules and the guarantee each offers for $n=10$. The parameters $b$ and $f$ are chosen in advance, so the defender must assume an upper bound on the number of attackers. We use $b=f=3$.
+
+\begin{table*}[!t]
+\caption{The four defences and their guarantees for $n=10$ clients and $k$ malicious clients}
+\label{tab:rules}
+\centering\footnotesize
+\begin{tabular}{@{}p{2.2cm}p{8.6cm}p{1.6cm}p{2.9cm}@{}}
+\toprule
+Rule & Definition & Parameter & Guarantee\\
+\midrule
+Trimmed mean & For each coordinate, sort the $n$ values, drop the $b$ lowest and $b$ highest, and average the rest & $b=3$ & safe while $k\le b$, so $k\le 3$\\
+Median & For each coordinate, take the median of the $n$ values (the mean of the two middle ones when $n$ is even) & none & safe while $k<n/2$, so $k\le 4$\\
+Norm clipping & Shrink every update longer than the median update length of the round to that length (direction unchanged), then average & none & none\\
+Krum \cite{blanchard} & Score each update by the sum of squared distances to its $n-f-2$ nearest other updates, and use only the update with the lowest score & $f=3$ & requires $2f+2<n$, so $k\le 3$\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Evaluation protocol}\label{sec:protocol}
+Accuracy is measured on the 10,000 test images. The reference is the accuracy of plain FedAvg with no attackers (96.37\%, the mean of three seeds in the sweep setting). A rule \emph{tolerates} $k$ attackers if its accuracy stays above the reference minus 2 points (strict) or minus 5 points (usable) for every attacker count from 1 up to $k$.
+
+The main sweep runs every rule against every attack for $k=0,\dots,6$ with one seed. Any result within 1 point of a threshold is re-run with two more seeds (52 extra runs). Plain averaging uses three seeds for $k\le 5$ and one seed for $k=6$.
+
+The skewed-data experiment sorts the training set by digit, cuts it into 20 shards and gives each client two random shards, so a client sees about two digits. It uses one seed, $k=0,\dots,4$, and the label-shift and \sfm\ attacks.
+
+% ---------------------------------------------------------------------
+\section{Results}\label{sec:results}
+
+\subsection{Honest baseline}\label{sec:baseline}
+After 20 rounds, honest FedAvg reaches 97.82\% test accuracy, 0.23 points below the 98.05\% of centralised training with the same number of epochs (Fig.~\ref{fig:conv}). Federating the data therefore costs very little here. In the lighter sweep setting the honest reference is 96.37\% (seeds: 96.32 to 96.42).
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figs/fig_convergence.pdf}
+\caption{Test accuracy of honest FedAvg over 20 rounds (10 clients, random split). The dotted line is centralised training.}
+\label{fig:conv}
+\end{figure}
+
+\subsection{Plain averaging under attack}\label{sec:plain}
+The dashed lines in Fig.~\ref{fig:def} show plain averaging. Under label shift, accuracy for $k=1,\dots,5$ is 96.2, 95.5, 93.2, 82.5 and 48.7\%, so the damage grows gradually. Under \sfm\ it is 95.9, 95.2, 93.9, 90.9 and 14.1\%: little harm up to $k=4$, then an abrupt failure at $k=5$, exactly where the multiplier in Eq.~(\ref{eq:mult}) reaches zero. Under \sff\ it is 91.9, 0.6, 7.8, 10.8 and 10.3\%, so two attackers out of ten are enough ($m=-0.2$ at $k=2$).
+
+An accuracy of 0.6\% is far below the 10\% of random guessing, which means the model is systematically wrong: the server is effectively training it backwards. For larger $k$ the steps are much bigger and accuracies settle near 10\%. Single runs gave 11.35, 9.74 and 9.82\%, which equal the shares of the digits 1, 8 and 4 in the test set, so the model probably predicts one digit for every image. We did not check this directly. The same multiplier gives the same outcome: \sfm\ with $k=6$ also has $m=-0.2$ and reaches 0.4\%.
+
+\subsection{Robust aggregation}\label{sec:robust}
+Fig.~\ref{fig:def} and Table~\ref{tab:tol} give the main result.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_defences.pdf}
+\caption{Final test accuracy against the number of malicious clients for the plain average and the four robust rules, for each attack. The dotted and dash-dotted lines mark the two thresholds. Points are means over the seeds run for each setting (one seed for most robust-rule points).}
+\label{fig:def}
+\end{figure*}
+
+\begin{table}[!t]
+\caption{Largest number of attackers tolerated (strict: within 2 points; usable: within 5 points), listed as label shift / \sfm\ / \sff, and accuracy with no attackers}
+\label{tab:tol}
+\centering\footnotesize
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Rule & Strict & Usable & No attack (\%)\\
+\midrule
+Plain average & 2 / 2 / 0 & 3 / 3 / 1 & 96.37\\
+Trimmed mean ($b$=3) & 3 / 3 / 3 & 4 / 4 / 3 & 96.42\\
+Median & 4 / 3 / 3 & 4 / 4 / 4 & 96.40\\
+Norm clipping & 4 / 2 / 2 & 4 / 4 / 4 & 96.33\\
+Krum ($f$=3) & 4 / 4 / 4 & 4 / 4 / 5 & 94.48\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Trimmed mean} stays within 2 points up to $k=3$ on all attacks, which is exactly its guarantee $k\le b$. At $k=4$ the \sff\ attack gets one attacker past the trimming and accuracy drops to 0.3\%, while the other attacks give 92.6\% (label shift, three seeds) and 93.4\% (\sfm).
+
+\emph{Median} holds through $k=4$ (95.6, 94.3 and 93.9\%). The two sign flips sit 0.1 to 0.4 points under the strict line but above the usable one, and the median collapses at $k=5$.
+
+\emph{Norm clipping} behaves as the analysis predicts: it shortens the \sff\ updates to honest length, which leaves a \sfm\ attacker. For $k=1,\dots,4$ the two attacks give 95.84, 95.31, 94.07 and 91.56\% against 95.85, 95.32, 94.05 and 91.53\%, never more than 0.03 points apart. Both collapse at $k=5$, because the shortened attackers cancel the honest clients. Clipping also helped against label shift (94.4\% against 82.5\% for plain averaging at $k=4$).
+
+\emph{Krum} stays between 94.5 and 94.7\% for every attack up to $k=4$, because it keeps selecting a single update. At $k=5$ it survived \sff\ (94.2\%) and mostly \sfm\ (87.0\%, one seed) but collapsed under label shift (0.5\%). A plausible reason, which we did not test, is that five attackers trained on the same wrong labels produce similar updates that sit close together, so Krum picks one of them.
+
+At $k=6$ every rule and every attack falls below 16\%. Where theory gives a limit, the measurements agree with it: trimmed mean broke at $b+1$ and the median at $n/2$. Krum went beyond its guarantee against the sign flips, which was possible because our attackers do not try to defeat it.
+
+\subsection{Cost of the defences}\label{sec:cost}
+With no attackers, trimmed mean and median match plain averaging (within 0.05 points) and clipping is 0.04 points lower. Krum loses 1.89 points (94.48\% against 96.37\%, Table~\ref{tab:tol}) because it uses one client's update per round and ignores the other nine.
+
+\subsection{Skewed data}\label{sec:skew}
+Table~\ref{tab:skew} repeats the test on skewed data. Plain averaging already falls from 96.4\% to 82.0\% with no attackers. Trimmed mean (71.7\%) and median (74.8\%) lose another 10.3 and 7.2 points, probably because they treat honest but unusual clients as outliers and discard information. Krum sits at 21.0\% in every setting, close to what a single client that sees about two digits can learn.
+
+Under attack the robust rules mostly did not beat plain averaging. For \sfm\ with $k=2$ the plain average gives 59.2\%, trimmed mean 49.2\%, median 49.5\% and clipping 60.0\%. Only clipping was ever ahead of plain averaging (by up to 4.5 points, on \sfm), and trimmed mean and median never were. This is a single seed and a reduced grid, so we read it as a warning and not as a measurement.
+
+\begin{table}[!t]
+\caption{Final test accuracy (\%) on skewed data. LS: label shift, SF: \sfm; the number is $k$}
+\label{tab:skew}
+\centering\footnotesize
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Rule & None & LS 2 & LS 4 & SF 2 & SF 4\\
+\midrule
+Plain average & 82.0 & 64.2 & 45.1 & 59.2 & 27.0\\
+Trimmed mean & 71.7 & 60.0 & 39.8 & 49.2 & 25.6\\
+Median & 74.8 & 63.7 & 43.2 & 49.5 & 25.2\\
+Norm clipping & 80.8 & 62.4 & 42.7 & 60.0 & 31.5\\
+Krum & 21.0 & 21.0 & 21.0 & 21.0 & 21.0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Variability between seeds}\label{sec:var}
+Of the 42 settings run with three seeds, 36 did not collapse, and 31 of those differ by 0.4 points or less between seeds. Five do not: trimmed mean on label shift at $k=4$ (91.4 to 93.5\%), clipping on the same setting (94.1 to 94.8\%), and plain averaging on label shift at $k=3$ and $k=4$ and on \sff\ at $k=1$ (spreads of 0.8 to 1.4 points). Collapsed runs vary much more, for example \sff\ at $k=3$ with plain averaging (2.9 to 11.4\%). None of the re-runs changed a tolerance value. Krum's strict tolerance of 4 should be read together with its 94.5\% level, which sits just above the 94.4\% strict line at every $k$.
+
+% ---------------------------------------------------------------------
+\begin{table}[!t]
+\caption{Test accuracy (\%) of Yin et al.\ \cite{yin} compared with this work at 10\% malicious clients}
+\label{tab:yin}
+\centering\footnotesize
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Yin et al.} & This work\\
+ & Logistic reg. & CNN & MLP\\
+ & (5\%, $m$=40) & (10\%, $m$=10) & (10\%, $n$=10)\\
+\midrule
+No attack & 88.0 & 94.3 & 96.4\\
+Mean & 76.8 & 77.3 & 96.2\\
+Median & 87.2 & 87.4 & 96.4\\
+Trimmed mean & 86.9 & 90.7 & 96.4\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!t]
+\caption{Assessment of the attacks, defences and assumptions used in this work}
+\label{tab:real}
+\centering\scriptsize
+\begin{tabular}{@{}p{0.68in}p{1.25in}p{1.25in}@{}}
+\toprule
+Item & Basis in published work & Assessment\\
+\midrule
+Label shift & Label flipping needs no knowledge of the model or protocol \cite{tolpegin}; Yin et al.\ use a label permutation \cite{yin} & Real attack family. The exact map $y+1$ is our simplification\\
+Sign flip ($-1$) & Model poisoning needs control of the client software \cite{blanchard,bhagoji,fang} & Plausible for compromised devices. Weaker knowledge than the omniscient attacker of \cite{blanchard}\\
+Sign flip ($-5$) & Scaled and reversed updates appear in \cite{blanchard} & Real in principle but naive: five times too long, so easy to spot by length, and clipping removes most of its effect\\
+10 to 60\% malicious clients & Shejwalkar et al.\ call the percentages of compromised clients, the number of clients and the device types assumed in the literature unrealistic for production FL \cite{shejwalkar} & A stress test, not a field estimate. Closer to cross-silo FL with a few parties than to phone-scale FL\\
+Trimmed mean, median, Krum & Published rules \cite{blanchard,yin}, available in FL libraries \cite{flower} & Real. They need an assumed bound on the number of attackers\\
+Norm clipping with a per-round median length & Simple update filter & Cheap, but the length rule is our own choice and it does not stop attacks of normal length\\
+Attacker unaware of the defence & Adaptive attacks exist \cite{bhagoji,fang} & Optimistic for the defender\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Comparison with Published Experiments}\label{sec:compare}
+
+\subsection{Yin et al.}\label{sec:yin}
+The closest published experiment is that of Yin et al.\ \cite{yin}. It also uses MNIST and a label-flipping attacker (each label $y$ becomes $9-y$), and compares the mean, the median and the trimmed mean. Their logistic-regression test uses 40 machines with 5\% Byzantine, and their CNN test uses 10 machines with 10\% Byzantine. Table~\ref{tab:yin} sets their numbers next to ours at the same attacker fraction.
+
+The pattern agrees: plain averaging degrades, and both robust rules recover most of the loss. The size of the effect does not. At 10\% their mean loses 11 to 17 points, while ours loses 0.2 points under label shift. Our plain average needs about four attackers (40\%) to lose a similar amount (13.8 points). Their robust rules also stay 1 to 7 points below the clean result, whereas ours lose no accuracy. We did not test why, so the following are only hypotheses: they aggregate after every gradient step whereas our clients train a full epoch before averaging, the models differ, and the label permutation differs. Our \sff\ attacker is much stronger than any of their attackers (0.6\% at $k=2$).
+
+\subsection{Blanchard et al.}\label{sec:blanchard}
+Blanchard et al.\ introduced Krum \cite{blanchard}. Their experiments use 20 workers, mainly a spam-filtering MLP, with MNIST for the cost-of-resilience tests. With 33\% Gaussian Byzantine workers, averaging does not converge while Krum behaves as if there were none, and their omniscient attacker (the opposite of an accurate gradient, scaled up) is used at 0\% and 45\% in the cost experiments.
+
+Our results agree in kind: plain averaging fails under \sff\ with 20\% attackers, and Krum is flat up to $k=4$ (40\%). Our sign flip follows the same idea, but it reverses the attacker's own honest update instead of the true gradient. They also report that Krum slows learning without attackers, mainly for very small mini-batches, which matches our 1.89-point cost. Our Krum failure on label shift at $k=5$ is not covered by their attacks, and their guarantee ($2f+2<n$) does not apply there since $k=5>f$.
+
+% ---------------------------------------------------------------------
+\section{Are the Attacks and Defences Realistic?}\label{sec:real}
+Table~\ref{tab:real} sorts each part of our experiment into what has a basis in the literature and what we chose for the study. We did not look for reports of attacks on deployed FL systems, and the attacks in the cited papers are research demonstrations, so we make no claim about how often they occur in practice.
+
+Two published results put ours in perspective. Shejwalkar et al.\ report that FL is highly robust in practice even without defences once realistic threat models are used \cite{shejwalkar}. Our plain average agrees at 10\% attackers for two of the three attacks (losses of 0.2 and 0.5 points) but not for \sff\ (4.5 points at 10\%, near zero at 20\%). Tolpegin et al.\ find that label flipping can cause substantial drops even with few malicious participants \cite{tolpegin}. They study targeted attacks and per-class effects, whereas we measure overall accuracy under an untargeted attack, which falls much more slowly.
+
+In short, the attack types are realistic, their strength and the attacker fractions are idealised, and the defences are real but depend on an assumed number of attackers.
+
+% ---------------------------------------------------------------------
+\section{Limitations and Conclusion}\label{sec:concl}
+\textbf{Limitations.} The attackers do not adapt to the defence, and adaptive attackers can hide inside the honest range \cite{bhagoji,fang}. The defender must guess $b$ and $f$ in advance. The setup is small: MNIST, one small model, ten clients, and 10 rounds with one local epoch in the sweeps. Most robust-rule points are single runs, with extra seeds only for results near a threshold. The skewed-data experiment is one seed and a reduced grid. The explanations for the below-chance accuracy, for the effect of clipping on label shift and for the differences from \cite{yin} are plausible readings, not tested claims.
+
+\textbf{Conclusion.} A federated average that trusts every client breaks with two malicious clients out of ten under a scaled sign flip, and degrades steadily under label shift. Replacing it with trimmed mean, median, norm clipping or Krum raised the number of tolerated attackers from between 0 and 2 to 3 or 4 (within 2 points) on random data. The failure points of trimmed mean and median matched their theoretical limits, norm clipping only neutralised the loud attack, and Krum paid a fixed accuracy cost. Every rule fails when half of the clients are malicious, and on skewed data the robust rules gave no advantage. The attacks are realistic in kind but idealised in strength and fraction, and the defences are real but rest on an assumed bound on the number of attackers. Natural next steps are adaptive attackers, more seeds and datasets, and rules designed for skewed data.
+
+% ---------------------------------------------------------------------
+\phantomsection\label{sec:refs}
+\begin{thebibliography}{99}
+\interlinepenalty=10000
+\bibitem{mcmahan} B. McMahan, E. Moore, D. Ramage, S. Hampson, and B. A. y Arcas, ``Communication-efficient learning of deep networks from decentralized data,'' in \emph{Proc. AISTATS}, 2017.
+\bibitem{hard} A. Hard \emph{et al.}, ``Federated learning for mobile keyboard prediction,'' arXiv:1811.03604, 2018.
+\bibitem{blanchard} P. Blanchard, E. M. El Mhamdi, R. Guerraoui, and J. Stainer, ``Machine learning with adversaries: Byzantine tolerant gradient descent,'' in \emph{Adv. Neural Inf. Process. Syst. (NIPS)}, vol.~30, 2017.
+\bibitem{yin} D. Yin, Y. Chen, K. Ramchandran, and P. Bartlett, ``Byzantine-robust distributed learning: Towards optimal statistical rates,'' in \emph{Proc. ICML}, PMLR 80, pp.~5650--5659, 2018.
+\bibitem{tolpegin} V. Tolpegin, S. Truex, M. E. Gursoy, and L. Liu, ``Data poisoning attacks against federated learning systems,'' arXiv:2007.08432, 2020.
+\bibitem{bhagoji} A. N. Bhagoji, S. Chakraborty, P. Mittal, and S. Calo, ``Analyzing federated learning through an adversarial lens,'' in \emph{Proc. ICML}, 2019.
+\bibitem{fang} M. Fang, X. Cao, J. Jia, and N. Z. Gong, ``Local model poisoning attacks to Byzantine-robust federated learning,'' in \emph{Proc. USENIX Security}, 2020.
+\bibitem{shejwalkar} V. Shejwalkar, A. Houmansadr, P. Kairouz, and D. Ramage, ``Back to the drawing board: A critical evaluation of poisoning attacks on production federated learning,'' in \emph{Proc. IEEE Symp. Security and Privacy}, 2022.
+\bibitem{lecun} Y. LeCun, L. Bottou, Y. Bengio, and P. Haffner, ``Gradient-based learning applied to document recognition,'' \emph{Proc. IEEE}, vol.~86, no.~11, pp.~2278--2324, 1998.
+\bibitem{flower} D. J. Beutel \emph{et al.}, ``Flower: A friendly federated learning research framework,'' arXiv:2007.14390, 2020.
+\end{thebibliography}
+
+\end{document}
